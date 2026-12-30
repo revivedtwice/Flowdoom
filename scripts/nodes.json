@@ -1,0 +1,4007 @@
+{
+ "source": "https://flowlab.io/technical_reference (section 10, engine 5700, registry v2)",
+ "captured": "2026-12-23",
+ "nodes": [
+  {
+   "label": "Once",
+   "type": "logic.triggers.Once",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Once",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "resetOnLevelStart": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Always",
+   "type": "logic.triggers.Always",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Always",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "MouseMove",
+   "type": "logic.triggers.MouseMove",
+   "trigger": true,
+   "version": null,
+   "defaultName": "MouseMove",
+   "inputs": [
+    {
+     "name": "get",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "gameCoords": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "MouseClick",
+   "type": "logic.triggers.MouseClick",
+   "trigger": true,
+   "version": 2,
+   "defaultName": "MouseClick",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "down",
+     "type": "num"
+    },
+    {
+     "name": "up",
+     "type": "num"
+    },
+    {
+     "name": "over",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "global": {
+     "default": false
+    },
+    "rightClick": {
+     "default": false
+    },
+    "skipAlpha": {
+     "default": false
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "LockedMouse",
+   "type": "logic.triggers.LockedMouse",
+   "trigger": true,
+   "version": null,
+   "defaultName": "LockedMouse",
+   "inputs": [
+    {
+     "name": "on",
+     "type": "any"
+    },
+    {
+     "name": "off",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "on",
+     "type": "any"
+    },
+    {
+     "name": "off",
+     "type": "any"
+    },
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "MouseWheel",
+   "type": "logic.triggers.MouseWheel",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Mouse Wheel",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Gesture",
+   "type": "logic.triggers.Gesture",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Gesture",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    },
+    {
+     "name": "done",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "gameCoords": {
+     "default": false
+    },
+    "gestureType": {
+     "default": 0
+    },
+    "global": {
+     "default": false
+    },
+    "objCoords": {
+     "default": false
+    },
+    "touchIdx": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Keyboard",
+   "type": "logic.triggers.Keyboard",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Keyboard",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "down",
+     "type": "num"
+    },
+    {
+     "name": "up",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "delay": {
+     "default": 0
+    },
+    "keyCode": {
+     "default": 0
+    },
+    "repeats": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Controller",
+   "type": "logic.triggers.Controller",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Controller 1",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "buttonId": {
+     "noDefaultListed": true
+    },
+    "controllerId": {
+     "default": 1
+    },
+    "repeat": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Collision",
+   "type": "logic.triggers.Collision",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Collision",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "hit",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "collideWithEntity": {
+     "default": false
+    },
+    "collisionFilter": {
+     "default": 15
+    },
+    "delay": {
+     "default": 0
+    },
+    "eName": {
+     "default": null
+    },
+    "targetClassId": {
+     "default": 0
+    },
+    "targetEntityId": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Sensor",
+   "type": "logic.triggers.Sensor",
+   "trigger": true,
+   "version": 1,
+   "defaultName": "Sensor",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "enter",
+     "type": "any"
+    },
+    {
+     "name": "leave",
+     "type": "any"
+    },
+    {
+     "name": "count",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "eName": {
+     "default": null
+    },
+    "height": {
+     "default": 32
+    },
+    "oX": {
+     "default": 0
+    },
+    "oY": {
+     "default": 0
+    },
+    "pin": {
+     "default": false
+    },
+    "range": {
+     "default": 16
+    },
+    "shapeType": {
+     "default": "circle"
+    },
+    "targetClassId": {
+     "default": 0
+    },
+    "targetEntityId": {
+     "default": 0
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 1
+    },
+    "verts": {
+     "default": null
+    },
+    "width": {
+     "default": 32
+    }
+   }
+  },
+  {
+   "label": "Proximity",
+   "type": "logic.components.Prox2",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Proximity",
+   "inputs": [
+    {
+     "name": "dist",
+     "type": "num"
+    },
+    {
+     "name": "check",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    },
+    {
+     "name": "miss",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "allObjects": {
+     "default": false
+    },
+    "contains": {
+     "default": false
+    },
+    "eName": {
+     "default": null
+    },
+    "firstObject": {
+     "default": true
+    },
+    "nearestOnly": {
+     "default": false
+    },
+    "oX": {
+     "default": 0
+    },
+    "oY": {
+     "default": 0
+    },
+    "pin": {
+     "default": false
+    },
+    "shape": {
+     "default": 0
+    },
+    "targetClassId": {
+     "default": 0
+    },
+    "targetEntityId": {
+     "default": null
+    },
+    "threshold": {
+     "default": 32
+    }
+   }
+  },
+  {
+   "label": "Timer",
+   "type": "logic.triggers.Timer",
+   "trigger": true,
+   "version": 3,
+   "defaultName": "Timer",
+   "inputs": [
+    {
+     "name": "delay",
+     "type": "num"
+    },
+    {
+     "name": "reset",
+     "type": "any"
+    },
+    {
+     "name": "start",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "done",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "count": {
+     "default": 1
+    },
+    "delay": {
+     "default": 10
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 3
+    }
+   }
+  },
+  {
+   "label": "Shake",
+   "type": "logic.triggers.Shake",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Shake",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Mailbox",
+   "type": "logic.components.Mailbox",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Mailbox",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "dt": {
+     "default": 2
+    },
+    "msg": {
+     "default": "Hello"
+    }
+   }
+  },
+  {
+   "label": "In View",
+   "type": "logic.triggers.InView",
+   "trigger": true,
+   "version": null,
+   "defaultName": "In View",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "in",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "buffer": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Number",
+   "type": "logic.logic.Value",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Number",
+   "inputs": [
+    {
+     "name": "set",
+     "type": "num"
+    },
+    {
+     "name": "get",
+     "type": "any"
+    },
+    {
+     "name": "+",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "roundMode": {
+     "default": 1
+    },
+    "startVal": {
+     "default": 0
+    },
+    "tag": {
+     "default": null
+    }
+   }
+  },
+  {
+   "label": "Expression",
+   "type": "logic.logic.Expression",
+   "trigger": false,
+   "version": 2,
+   "defaultName": "Expression",
+   "inputs": [
+    {
+     "name": "A",
+     "type": "num"
+    },
+    {
+     "name": "B",
+     "type": "num"
+    },
+    {
+     "name": "C",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "default0": {
+     "default": 0
+    },
+    "default1": {
+     "default": 0
+    },
+    "default2": {
+     "default": 0
+    },
+    "default3": {
+     "default": 0
+    },
+    "default4": {
+     "default": 0
+    },
+    "default5": {
+     "default": 0
+    },
+    "expression": {
+     "default": null
+    },
+    "params": {
+     "default": 2
+    },
+    "tag": {
+     "default": null
+    },
+    "v": {
+     "default": 2
+    },
+    "version": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "Global Variable",
+   "type": "logic.logic.Global",
+   "trigger": false,
+   "version": 3,
+   "defaultName": "Global Variable",
+   "inputs": [
+    {
+     "name": "set",
+     "type": "num"
+    },
+    {
+     "name": "get",
+     "type": "any"
+    },
+    {
+     "name": "+",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "dataType": {
+     "default": null
+    },
+    "passive": {
+     "default": false
+    },
+    "tag": {
+     "default": ""
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 3
+    }
+   }
+  },
+  {
+   "label": "Object Variable",
+   "type": "logic.properties.CustomProperty",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Object Variable",
+   "inputs": [
+    {
+     "name": "set",
+     "type": "num"
+    },
+    {
+     "name": "get",
+     "type": "any"
+    },
+    {
+     "name": "+",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "tag": {
+     "default": ""
+    }
+   }
+  },
+  {
+   "label": "Ease",
+   "type": "logic.logic.Ease2",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Ease",
+   "inputs": [
+    {
+     "name": "time",
+     "type": "num"
+    },
+    {
+     "name": "from",
+     "type": "num"
+    },
+    {
+     "name": "to",
+     "type": "num"
+    },
+    {
+     "name": "start",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "done",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "duration": {
+     "default": 1
+    },
+    "easeFunc": {
+     "default": "Quadratic"
+    },
+    "easeType": {
+     "default": 0
+    },
+    "ext": {
+     "default": true
+    },
+    "from": {
+     "default": 0
+    },
+    "loop": {
+     "default": 0
+    },
+    "smartRot": {
+     "default": false
+    },
+    "to": {
+     "default": 100
+    }
+   }
+  },
+  {
+   "label": "Random",
+   "type": "logic.logic.Random",
+   "trigger": false,
+   "version": 2,
+   "defaultName": "Random",
+   "inputs": [
+    {
+     "name": "min",
+     "type": "num"
+    },
+    {
+     "name": "max",
+     "type": "num"
+    },
+    {
+     "name": "new",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "max": {
+     "default": 10
+    },
+    "min": {
+     "default": 0
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "Repeater",
+   "type": "logic.logic.Repeater",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Repeater",
+   "inputs": [
+    {
+     "name": "count",
+     "type": "num"
+    },
+    {
+     "name": "in",
+     "type": "any"
+    },
+    {
+     "name": "reset",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any"
+    },
+    {
+     "name": "done",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "repeatCount": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Filter",
+   "type": "logic.logic.Filter2",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Filter",
+   "inputs": [
+    {
+     "name": "set",
+     "type": "num"
+    },
+    {
+     "name": "in",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "pass",
+     "type": "num"
+    },
+    {
+     "name": "fail",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "gateVal": {
+     "default": 0
+    },
+    "mode": {
+     "default": "greater than"
+    }
+   }
+  },
+  {
+   "label": "Switch",
+   "type": "logic.logic.Switch",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Switch",
+   "inputs": [
+    {
+     "name": "off",
+     "type": "any"
+    },
+    {
+     "name": "on",
+     "type": "any"
+    },
+    {
+     "name": "in",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "_startVal": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Toggle Switch",
+   "type": "logic.logic.FlipFlop",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Toggle",
+   "inputs": [
+    {
+     "name": "next",
+     "type": "any"
+    },
+    {
+     "name": "in",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out1",
+     "type": "any"
+    },
+    {
+     "name": "out2",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "initialState": {
+     "default": 0
+    },
+    "loop": {
+     "default": true
+    }
+   }
+  },
+  {
+   "label": "Router",
+   "type": "logic.logic.Router",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Router",
+   "inputs": [
+    {
+     "name": "select",
+     "type": "num"
+    },
+    {
+     "name": "in",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out1",
+     "type": "any"
+    },
+    {
+     "name": "out2",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "loop": {
+     "default": true
+    },
+    "mode": {
+     "default": 0
+    },
+    "routes": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "Logic Gate",
+   "type": "logic.logic.Gate",
+   "trigger": true,
+   "version": 2,
+   "defaultName": "Logic Gate",
+   "inputs": [
+    {
+     "name": "a",
+     "type": "num"
+    },
+    {
+     "name": "b",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "gateType": {
+     "default": "AND"
+    },
+    "slack": {
+     "default": 40
+    },
+    "trueZero": {
+     "default": false
+    },
+    "v": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "Function",
+   "type": "logic.logic.Function",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Function",
+   "inputs": [
+    {
+     "name": "input",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "result",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "mode": {
+     "default": "Sine"
+    }
+   }
+  },
+  {
+   "label": "Custom Behavior",
+   "type": "logic.logic.Code",
+   "trigger": false,
+   "version": 1,
+   "defaultName": "Custom Behavior",
+   "inputs": [
+    {
+     "name": "a",
+     "type": "num"
+    },
+    {
+     "name": "eval",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "body_hash": {
+     "default": ""
+    },
+    "ports": {
+     "default": {
+      "inputs": [
+       {
+        "name": "a",
+        "type": "Number"
+       }
+      ],
+      "outputs": [
+       {
+        "name": "out",
+        "type": "Number"
+       }
+      ]
+     }
+    },
+    "tag": {
+     "default": null
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 1
+    }
+   }
+  },
+  {
+   "label": "Text",
+   "type": "logic.data.TextBlock",
+   "trigger": false,
+   "version": 2,
+   "defaultName": "Text",
+   "inputs": [
+    {
+     "name": "set",
+     "type": "str"
+    },
+    {
+     "name": "get",
+     "type": "any"
+    },
+    {
+     "name": "+",
+     "type": "str"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "str"
+    }
+   ],
+   "settings": {
+    "ext": {
+     "default": false
+    },
+    "startVal": {
+     "default": ""
+    },
+    "tag": {
+     "default": null
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "Text Case",
+   "type": "logic.data.TextCase",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Text Case",
+   "inputs": [
+    {
+     "name": "in",
+     "type": "str"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "str"
+    }
+   ],
+   "settings": {
+    "mode": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Text Length",
+   "type": "logic.data.TextLength",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Text Length",
+   "inputs": [
+    {
+     "name": "in",
+     "type": "str"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "To Number",
+   "type": "logic.data.ToNumber",
+   "trigger": false,
+   "version": null,
+   "defaultName": "To Number",
+   "inputs": [
+    {
+     "name": "in",
+     "type": "str"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Text Compare",
+   "type": "logic.data.TextCompare",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Text Compare",
+   "inputs": [
+    {
+     "name": "A",
+     "type": "str"
+    },
+    {
+     "name": "B",
+     "type": "str"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "yes",
+     "type": "str"
+    },
+    {
+     "name": "no",
+     "type": "str"
+    }
+   ],
+   "settings": {
+    "hsv": {
+     "default": ""
+    },
+    "mode": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Text Sanitize",
+   "type": "logic.data.TextSanitize",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Text Sanitize",
+   "inputs": [
+    {
+     "name": "in",
+     "type": "str"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "good",
+     "type": "str"
+    },
+    {
+     "name": "bad",
+     "type": "str"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Text List",
+   "type": "logic.data.TextList",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Text List",
+   "inputs": [
+    {
+     "name": "set",
+     "type": "str[]"
+    },
+    {
+     "name": "push",
+     "type": "str"
+    },
+    {
+     "name": "all",
+     "type": "any"
+    },
+    {
+     "name": "one",
+     "type": "num"
+    },
+    {
+     "name": "pop",
+     "type": "any"
+    },
+    {
+     "name": "join",
+     "type": "str"
+    },
+    {
+     "name": "find",
+     "type": "str"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "all",
+     "type": "str[]"
+    },
+    {
+     "name": "one",
+     "type": "str"
+    },
+    {
+     "name": "pop",
+     "type": "str"
+    },
+    {
+     "name": "join",
+     "type": "str"
+    },
+    {
+     "name": "find",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "copy": {
+     "default": false
+    },
+    "startVal": {
+     "default": []
+    },
+    "tag": {
+     "default": null
+    }
+   }
+  },
+  {
+   "label": "Number List",
+   "type": "logic.data.NumberList",
+   "trigger": false,
+   "version": 2,
+   "defaultName": "Number List",
+   "inputs": [
+    {
+     "name": "set",
+     "type": "num[]"
+    },
+    {
+     "name": "push",
+     "type": "num"
+    },
+    {
+     "name": "all",
+     "type": "any"
+    },
+    {
+     "name": "one",
+     "type": "num"
+    },
+    {
+     "name": "pop",
+     "type": "any"
+    },
+    {
+     "name": "join",
+     "type": "str"
+    },
+    {
+     "name": "find",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "all",
+     "type": "num[]"
+    },
+    {
+     "name": "one",
+     "type": "num"
+    },
+    {
+     "name": "pop",
+     "type": "num"
+    },
+    {
+     "name": "join",
+     "type": "str"
+    },
+    {
+     "name": "find",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "copy": {
+     "default": false
+    },
+    "startVal": {
+     "default": []
+    },
+    "tag": {
+     "default": null
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "List Modify",
+   "type": "logic.data.ListModify",
+   "trigger": false,
+   "version": null,
+   "defaultName": "List Modify",
+   "inputs": [
+    {
+     "name": "list",
+     "type": "any[]"
+    },
+    {
+     "name": "index",
+     "type": "num"
+    },
+    {
+     "name": "value",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any[]"
+    }
+   ],
+   "settings": {
+    "copy": {
+     "default": false
+    },
+    "mode": {
+     "default": 1
+    }
+   }
+  },
+  {
+   "label": "List Order",
+   "type": "logic.data.ListOrder",
+   "trigger": false,
+   "version": null,
+   "defaultName": "List Order",
+   "inputs": [
+    {
+     "name": "in",
+     "type": "any[]"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any[]"
+    }
+   ],
+   "settings": {
+    "copy": {
+     "default": false
+    },
+    "mode": {
+     "default": 1
+    },
+    "numSort": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "List Each",
+   "type": "logic.data.ListEach",
+   "trigger": true,
+   "version": 3,
+   "defaultName": "List Each",
+   "inputs": [
+    {
+     "name": "delay",
+     "type": "num"
+    },
+    {
+     "name": "list",
+     "type": "any[]"
+    },
+    {
+     "name": "reset",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "index",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "done",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "delay": {
+     "default": 0
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 3
+    }
+   }
+  },
+  {
+   "label": "List Count",
+   "type": "logic.data.ListCount",
+   "trigger": false,
+   "version": null,
+   "defaultName": "List Count",
+   "inputs": [
+    {
+     "name": "list",
+     "type": "any[]"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "count",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Clipboard",
+   "type": "logic.data.ClipboardCopy",
+   "trigger": true,
+   "version": 2,
+   "defaultName": "Clipboard",
+   "inputs": [
+    {
+     "name": "set",
+     "type": "str"
+    },
+    {
+     "name": "copy",
+     "type": "any"
+    },
+    {
+     "name": "paste",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "copied",
+     "type": "str"
+    },
+    {
+     "name": "pasted",
+     "type": "str"
+    },
+    {
+     "name": "failed",
+     "type": "str"
+    }
+   ],
+   "settings": {
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "Sound",
+   "type": "logic.components.SoundEffect2",
+   "trigger": false,
+   "version": null,
+   "defaultName": "SoundEffect",
+   "inputs": [
+    {
+     "name": "play",
+     "type": "num"
+    },
+    {
+     "name": "pause",
+     "type": "num"
+    },
+    {
+     "name": "stop",
+     "type": "num"
+    },
+    {
+     "name": "vol",
+     "type": "num"
+    },
+    {
+     "name": "url",
+     "type": "str"
+    },
+    {
+     "name": "pan",
+     "type": "num"
+    },
+    {
+     "name": "pos",
+     "type": "num"
+    },
+    {
+     "name": "pitch",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "playing",
+     "type": "num"
+    },
+    {
+     "name": "pause",
+     "type": "num"
+    },
+    {
+     "name": "stop",
+     "type": "num"
+    },
+    {
+     "name": "vol",
+     "type": "num"
+    },
+    {
+     "name": "done",
+     "type": "num"
+    },
+    {
+     "name": "pan",
+     "type": "num"
+    },
+    {
+     "name": "pos",
+     "type": "num"
+    },
+    {
+     "name": "pitch",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "ext": {
+     "default": false
+    },
+    "loop": {
+     "default": false
+    },
+    "mode": {
+     "default": 0
+    },
+    "ol": {
+     "default": false
+    },
+    "pan": {
+     "default": 0
+    },
+    "pitch": {
+     "default": 100
+    },
+    "pos": {
+     "default": 0
+    },
+    "preload": {
+     "default": false
+    },
+    "sod": {
+     "default": false
+    },
+    "sound": {
+     "default": null
+    },
+    "soundName": {
+     "default": null
+    },
+    "soundURL": {
+     "default": null
+    },
+    "synthId": {
+     "default": 0
+    },
+    "url": {
+     "default": null
+    },
+    "volume": {
+     "default": 100
+    }
+   }
+  },
+  {
+   "label": "Emit",
+   "type": "logic.components.Emitter",
+   "trigger": false,
+   "version": 2,
+   "defaultName": "Emitter",
+   "inputs": [
+    {
+     "name": "angle",
+     "type": "num"
+    },
+    {
+     "name": "emit",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "angle": {
+     "default": 0
+    },
+    "entityClassId": {
+     "default": 0
+    },
+    "force": {
+     "default": 2
+    },
+    "independent": {
+     "default": false
+    },
+    "maxAge": {
+     "default": 10
+    },
+    "oX": {
+     "default": 0
+    },
+    "oY": {
+     "default": 0
+    },
+    "pin": {
+     "default": false
+    },
+    "rotate": {
+     "default": false
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "Spawn",
+   "type": "logic.components.Spawn2",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Spawn",
+   "inputs": [
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    },
+    {
+     "name": "spawn",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "entityClassId": {
+     "default": 0
+    },
+    "spawnX": {
+     "default": 0
+    },
+    "spawnY": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Attacher",
+   "type": "logic.components.Attachment",
+   "trigger": false,
+   "version": 2,
+   "defaultName": "Attacher",
+   "inputs": [
+    {
+     "name": "on",
+     "type": "any"
+    },
+    {
+     "name": "off",
+     "type": "any"
+    },
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "entityClassId": {
+     "default": 0
+    },
+    "oX": {
+     "default": 0
+    },
+    "oY": {
+     "default": 0
+    },
+    "pin": {
+     "default": false
+    },
+    "rotate": {
+     "default": false
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "Physics Joint",
+   "type": "logic.components.Joint",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Physics Joint",
+   "inputs": [
+    {
+     "name": "on",
+     "type": "any"
+    },
+    {
+     "name": "off",
+     "type": "any"
+    },
+    {
+     "name": "break",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "on",
+     "type": "any"
+    },
+    {
+     "name": "off",
+     "type": "any"
+    },
+    {
+     "name": "break",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "damp": {
+     "default": 1
+    },
+    "ecid": {
+     "default": 0
+    },
+    "frag": {
+     "default": 0
+    },
+    "freq": {
+     "default": 20
+    },
+    "max": {
+     "default": 100
+    },
+    "min": {
+     "default": 1
+    },
+    "stiff": {
+     "default": true
+    },
+    "type": {
+     "default": 1
+    },
+    "x1": {
+     "default": 0
+    },
+    "x2": {
+     "default": 0
+    },
+    "y1": {
+     "default": 0
+    },
+    "y2": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Push Motor",
+   "type": "logic.components.Motor",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Push Motor",
+   "inputs": [
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    },
+    {
+     "name": "forward",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Spin Motor",
+   "type": "logic.components.SpinMotor",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Spin Motor",
+   "inputs": [
+    {
+     "name": "force",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "force",
+     "type": "num"
+    },
+    {
+     "name": "spin",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Impulse",
+   "type": "logic.components.Impulse",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Impulse",
+   "inputs": [
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    },
+    {
+     "name": "forward",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "PointAt",
+   "type": "logic.components.PointAt",
+   "trigger": false,
+   "version": null,
+   "defaultName": "PointAt",
+   "inputs": [
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "rot",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "skipRot": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Destroyer",
+   "type": "logic.components.Destroyer",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Destroyer",
+   "inputs": [
+    {
+     "name": "in",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Camera",
+   "type": "logic.components.View",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Camera",
+   "inputs": [
+    {
+     "name": "set x",
+     "type": "num"
+    },
+    {
+     "name": "set y",
+     "type": "num"
+    },
+    {
+     "name": "move x",
+     "type": "num"
+    },
+    {
+     "name": "move y",
+     "type": "num"
+    },
+    {
+     "name": "zoom",
+     "type": "num"
+    },
+    {
+     "name": "rotate",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "bottom": {
+     "noDefaultListed": true
+    },
+    "infX": {
+     "default": false
+    },
+    "infY": {
+     "default": false
+    },
+    "maxRight": {
+     "noDefaultListed": true
+    },
+    "minLeft": {
+     "default": 0
+    },
+    "parallax": {
+     "default": 100
+    },
+    "repeatBG": {
+     "default": false
+    },
+    "scrollX": {
+     "default": true
+    },
+    "scrollY": {
+     "default": true
+    },
+    "subpixel": {
+     "default": false
+    },
+    "top": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Message",
+   "type": "logic.components.Message",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Message",
+   "inputs": [
+    {
+     "name": "send",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "done",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "dt": {
+     "default": 2
+    },
+    "eName": {
+     "default": null
+    },
+    "msg": {
+     "default": "Hello"
+    },
+    "targetClassId": {
+     "default": 0
+    },
+    "route": {
+     "default": "SendToSelf"
+    },
+    "targetEntityId": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "RayCast",
+   "type": "logic.components.RayCast",
+   "trigger": false,
+   "version": null,
+   "defaultName": "RayCast",
+   "inputs": [
+    {
+     "name": "angle",
+     "type": "num"
+    },
+    {
+     "name": "length",
+     "type": "num"
+    },
+    {
+     "name": "cast",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "hit",
+     "type": "num"
+    },
+    {
+     "name": "miss",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "direction": {
+     "default": 0
+    },
+    "earlyOut": {
+     "default": false
+    },
+    "length": {
+     "default": 32
+    },
+    "oX": {
+     "default": 0
+    },
+    "oY": {
+     "default": 0
+    },
+    "pin": {
+     "default": false
+    },
+    "targetClassId": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Calendar",
+   "type": "logic.components.Calendar",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Calendar",
+   "inputs": [
+    {
+     "name": "now",
+     "type": "any"
+    },
+    {
+     "name": "stamp",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "year",
+     "type": "num"
+    },
+    {
+     "name": "month",
+     "type": "num"
+    },
+    {
+     "name": "date",
+     "type": "num"
+    },
+    {
+     "name": "day",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Clock",
+   "type": "logic.components.Clock",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Clock",
+   "inputs": [
+    {
+     "name": "now",
+     "type": "any"
+    },
+    {
+     "name": "stamp",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "hour",
+     "type": "num"
+    },
+    {
+     "name": "min",
+     "type": "num"
+    },
+    {
+     "name": "sec",
+     "type": "num"
+    },
+    {
+     "name": "stamp",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "fs": {
+     "default": false
+    },
+    "utc": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Position",
+   "type": "logic.properties.Position",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Position",
+   "inputs": [
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    },
+    {
+     "name": "+x",
+     "type": "num"
+    },
+    {
+     "name": "+y",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "x out",
+     "type": "num"
+    },
+    {
+     "name": "y out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "pixelUnits": {
+     "default": true
+    },
+    "resetVelocity": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Rotation",
+   "type": "logic.properties.Rotation",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Rotation",
+   "inputs": [
+    {
+     "name": "set",
+     "type": "num"
+    },
+    {
+     "name": "add",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "fpv": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Alpha",
+   "type": "logic.properties.Alpha",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Alpha",
+   "inputs": [
+    {
+     "name": "%",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Size",
+   "type": "logic.properties.Scale",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Size",
+   "inputs": [
+    {
+     "name": "%",
+     "type": "num"
+    },
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Enabled",
+   "type": "logic.properties.Enabled",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Enabled",
+   "inputs": [
+    {
+     "name": "true",
+     "type": "any"
+    },
+    {
+     "name": "false",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any"
+    },
+    {
+     "name": "out",
+     "type": "any"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Animation",
+   "type": "logic.properties.Animation",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Animation",
+   "inputs": [
+    {
+     "name": "start",
+     "type": "any"
+    },
+    {
+     "name": "stop",
+     "type": "any"
+    },
+    {
+     "name": "go to",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "play",
+     "type": "any"
+    },
+    {
+     "name": "done",
+     "type": "any"
+    },
+    {
+     "name": "go to",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "animationName": {
+     "default": null
+    },
+    "lastFrameSticky": {
+     "default": false
+    },
+    "loop": {
+     "default": false
+    },
+    "playAll": {
+     "default": false
+    },
+    "priority": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Velocity",
+   "type": "logic.properties.Physics",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Velocity",
+   "inputs": [
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    },
+    {
+     "name": "forward",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Spin",
+   "type": "logic.properties.Spin",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Spin",
+   "inputs": [
+    {
+     "name": "set",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "spin",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Material",
+   "type": "logic.properties.Material",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Material",
+   "inputs": [
+    {
+     "name": "friction",
+     "type": "num"
+    },
+    {
+     "name": "bounce",
+     "type": "num"
+    },
+    {
+     "name": "density",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Flip",
+   "type": "logic.properties.Flip",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Flip",
+   "inputs": [
+    {
+     "name": "flip",
+     "type": "any"
+    },
+    {
+     "name": "back",
+     "type": "any"
+    },
+    {
+     "name": "toggle",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any"
+    },
+    {
+     "name": "out",
+     "type": "any"
+    },
+    {
+     "name": "out",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "globalAxis": {
+     "default": false
+    },
+    "spriteOnly": {
+     "default": false
+    },
+    "vertical": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Extractor",
+   "type": "logic.properties.Extractor",
+   "trigger": false,
+   "version": 3,
+   "defaultName": "Extractor",
+   "inputs": [
+    {
+     "name": "get",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "eClassId": {
+     "default": 0
+    },
+    "eName": {
+     "default": null
+    },
+    "prop": {
+     "default": "x"
+    },
+    "targetId": {
+     "default": 0
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 3
+    }
+   }
+  },
+  {
+   "label": "Display Order",
+   "type": "logic.properties.DisplayOrder",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Display Order",
+   "inputs": [
+    {
+     "name": "order",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Shader",
+   "type": "logic.properties.Shader",
+   "trigger": true,
+   "version": 2,
+   "defaultName": "Shader",
+   "inputs": [
+    {
+     "name": "lines",
+     "type": "num"
+    },
+    {
+     "name": "curve",
+     "type": "num"
+    },
+    {
+     "name": "on",
+     "type": "any"
+    },
+    {
+     "name": "off",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any"
+    },
+    {
+     "name": "out",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "mode": {
+     "default": 1
+    },
+    "settings": {
+     "noDefaultListed": true
+    },
+    "type": {
+     "default": "retro tv"
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "Blending",
+   "type": "logic.properties.Blending",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Blending",
+   "inputs": [
+    {
+     "name": "mode",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "isolate": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Colors",
+   "type": "logic.properties.Colors",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Colors",
+   "inputs": [
+    {
+     "name": "red",
+     "type": "num"
+    },
+    {
+     "name": "green",
+     "type": "num"
+    },
+    {
+     "name": "blue",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Alert",
+   "type": "logic.hud.Alert",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Alert",
+   "inputs": [
+    {
+     "name": "show",
+     "type": "num"
+    },
+    {
+     "name": "hide",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "click",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "bgColor": {
+     "default": 2105376
+    },
+    "btnColor": {
+     "default": 6710886
+    },
+    "buttonLabel": {
+     "default": "Button Message"
+    },
+    "comp_x": {
+     "default": 340
+    },
+    "comp_y": {
+     "default": 105
+    },
+    "header": {
+     "default": "Title Message"
+    },
+    "message": {
+     "default": "Body Message"
+    },
+    "textColor": {
+     "default": 13421772
+    }
+   }
+  },
+  {
+   "label": "Bar",
+   "type": "logic.hud.Bar",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Bar",
+   "inputs": [
+    {
+     "name": "value",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "barColor": {
+     "noDefaultListed": true
+    },
+    "comp_x": {
+     "default": 0
+    },
+    "comp_y": {
+     "default": 0
+    },
+    "frameColor": {
+     "noDefaultListed": true
+    },
+    "max": {
+     "default": 10
+    },
+    "val": {
+     "default": 5
+    }
+   }
+  },
+  {
+   "label": "OldLabel",
+   "type": "logic.hud.Label",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Label",
+   "inputs": [
+    {
+     "name": "value",
+     "type": "str"
+    },
+    {
+     "name": "alpha",
+     "type": "num"
+    },
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "borderColor": {
+     "default": 0
+    },
+    "borderSize": {
+     "default": 0
+    },
+    "borderStyle": {
+     "default": null
+    },
+    "comp_x": {
+     "default": 320
+    },
+    "comp_y": {
+     "default": 160
+    },
+    "fontName": {
+     "default": "oduda"
+    },
+    "maxWidth": {
+     "default": 0
+    },
+    "scale": {
+     "default": 10
+    },
+    "text": {
+     "default": "Label"
+    },
+    "textAlign": {
+     "default": "left"
+    },
+    "textColor": {
+     "noDefaultListed": true
+    },
+    "version": {
+     "default": 1
+    }
+   }
+  },
+  {
+   "label": "Label",
+   "type": "logic.hud.Label2",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Label",
+   "inputs": [
+    {
+     "name": "text",
+     "type": "str"
+    },
+    {
+     "name": "alpha",
+     "type": "num"
+    },
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "text",
+     "type": "str"
+    },
+    {
+     "name": "alpha",
+     "type": "num"
+    },
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "alpha": {
+     "default": 100
+    },
+    "ext": {
+     "default": false
+    },
+    "fontName": {
+     "default": "oduda"
+    },
+    "kerning": {
+     "default": 0
+    },
+    "lineHeight": {
+     "default": 1
+    },
+    "maxWidth": {
+     "default": 0
+    },
+    "outlineBlur": {
+     "default": 0
+    },
+    "outlineColor": {
+     "default": 0
+    },
+    "outlineSize": {
+     "default": 0
+    },
+    "pin": {
+     "default": false
+    },
+    "scale": {
+     "default": 10
+    },
+    "text": {
+     "default": "Label"
+    },
+    "textAlign": {
+     "default": "left"
+    },
+    "textColor": {
+     "noDefaultListed": true
+    },
+    "weight": {
+     "default": 0
+    },
+    "xO": {
+     "default": 0
+    },
+    "yO": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Cursor",
+   "type": "logic.hud.Cursor",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Cursor",
+   "inputs": [
+    {
+     "name": "on",
+     "type": "any"
+    },
+    {
+     "name": "off",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any"
+    },
+    {
+     "name": "out",
+     "type": "any"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Pause Game",
+   "type": "logic.gameflow.Pause",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Pause",
+   "inputs": [
+    {
+     "name": "pause",
+     "type": "any"
+    },
+    {
+     "name": "play",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any"
+    },
+    {
+     "name": "out",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "rwp": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Load Level",
+   "type": "logic.gameflow.NextLevel",
+   "trigger": false,
+   "version": null,
+   "defaultName": "LoadLevel",
+   "inputs": [
+    {
+     "name": "go",
+     "type": "num"
+    },
+    {
+     "name": "get",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "levelId": {
+     "default": 0
+    },
+    "levelName": {
+     "default": null
+    }
+   }
+  },
+  {
+   "label": "Restart Game",
+   "type": "logic.gameflow.RestartGame",
+   "trigger": false,
+   "version": null,
+   "defaultName": "RestartGame",
+   "inputs": [
+    {
+     "name": "go",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "any"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Fetch URL",
+   "type": "logic.gameflow.Link",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Fetch URL",
+   "inputs": [
+    {
+     "name": "fetch",
+     "type": "str"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "str"
+    },
+    {
+     "name": "fail",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "img": {
+     "default": false
+    },
+    "load": {
+     "default": false
+    },
+    "url": {
+     "default": null
+    }
+   }
+  },
+  {
+   "label": "Save Value",
+   "type": "logic.logic.Storage",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Save Number",
+   "inputs": [
+    {
+     "name": "save",
+     "type": "num"
+    },
+    {
+     "name": "read",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "done",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "dataType": {
+     "default": 2
+    },
+    "storageKey": {
+     "default": null
+    }
+   }
+  },
+  {
+   "label": "Leaderboard",
+   "type": "logic.gameflow.Leaderboard",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Leaderboard",
+   "inputs": [
+    {
+     "name": "score",
+     "type": "num"
+    },
+    {
+     "name": "get",
+     "type": "num"
+    },
+    {
+     "name": "show",
+     "type": "any"
+    },
+    {
+     "name": "hide",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "score",
+     "type": "num"
+    },
+    {
+     "name": "get",
+     "type": "str[]"
+    },
+    {
+     "name": "show",
+     "type": "any"
+    },
+    {
+     "name": "hide",
+     "type": "any"
+    },
+    {
+     "name": "failed",
+     "type": "any"
+    }
+   ],
+   "settings": {
+    "fade": {
+     "default": false
+    },
+    "mpp": {
+     "default": 5
+    },
+    "reverse": {
+     "default": false
+    },
+    "theme": {
+     "default": "Flowlab"
+    },
+    "xPos": {
+     "default": 0
+    },
+    "yPos": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Achievement",
+   "type": "logic.gameflow.Achievement",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Achievement",
+   "inputs": [
+    {
+     "name": "grant",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "aid": {
+     "default": 0
+    },
+    "fade": {
+     "default": null
+    },
+    "theme": {
+     "default": "Flowlab"
+    },
+    "xPos": {
+     "default": 0
+    },
+    "yPos": {
+     "default": 0
+    }
+   }
+  },
+  {
+   "label": "Level Physics",
+   "type": "logic.gameflow.FrameRate",
+   "trigger": false,
+   "version": 1,
+   "defaultName": "Level Physics",
+   "inputs": [
+    {
+     "name": "speed",
+     "type": "num"
+    },
+    {
+     "name": "drag",
+     "type": "num"
+    },
+    {
+     "name": "gravity",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "v": {
+     "default": 0
+    },
+    "version": {
+     "default": 1
+    }
+   }
+  },
+  {
+   "label": "User Info",
+   "type": "logic.gameflow.UserInfo",
+   "trigger": false,
+   "version": null,
+   "defaultName": "User Info",
+   "inputs": [
+    {
+     "name": "get",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "id",
+     "type": "num"
+    },
+    {
+     "name": "name",
+     "type": "str"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Full Screen",
+   "type": "logic.components.FullScreen",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Full Screen",
+   "inputs": [
+    {
+     "name": "on",
+     "type": "any"
+    },
+    {
+     "name": "off",
+     "type": "any"
+    },
+    {
+     "name": "toggle",
+     "type": "any"
+    },
+    {
+     "name": "get w",
+     "type": "any"
+    },
+    {
+     "name": "get h",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "on",
+     "type": "any"
+    },
+    {
+     "name": "off",
+     "type": "any"
+    },
+    {
+     "name": "toggle",
+     "type": "any"
+    },
+    {
+     "name": "width",
+     "type": "num"
+    },
+    {
+     "name": "height",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "smIdx": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "Cloud",
+   "type": "logic.logic.CloudStorage",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Cloud",
+   "inputs": [
+    {
+     "name": "name",
+     "type": "str"
+    },
+    {
+     "name": "set",
+     "type": "num"
+    },
+    {
+     "name": "get",
+     "type": "num"
+    },
+    {
+     "name": "clear",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "set",
+     "type": "num"
+    },
+    {
+     "name": "get",
+     "type": "num"
+    },
+    {
+     "name": "clear",
+     "type": "num"
+    },
+    {
+     "name": "fail",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "dataType": {
+     "default": 2
+    },
+    "storageKey": {
+     "default": "My Cloud Value"
+    }
+   }
+  },
+  {
+   "label": "Game Save",
+   "type": "logic.gameflow.GameState",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Game Save",
+   "inputs": [
+    {
+     "name": "list",
+     "type": "any"
+    },
+    {
+     "name": "save",
+     "type": "num"
+    },
+    {
+     "name": "load",
+     "type": "num"
+    },
+    {
+     "name": "image",
+     "type": "num"
+    },
+    {
+     "name": "delete",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "all",
+     "type": "num[]"
+    },
+    {
+     "name": "saved",
+     "type": "num"
+    },
+    {
+     "name": "image",
+     "type": "num"
+    },
+    {
+     "name": "deleted",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "tSize": {
+     "default": 256
+    }
+   }
+  },
+  {
+   "label": "Ad",
+   "type": "logic.components.Ad",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Ad",
+   "inputs": [
+    {
+     "name": "banner",
+     "type": "num"
+    },
+    {
+     "name": "full",
+     "type": "num"
+    },
+    {
+     "name": "hide",
+     "type": "num"
+    },
+    {
+     "name": "reward",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "close",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "reward",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "appIdAndroid": {
+     "default": "ca-app-pub-3940256099942544~3347511713"
+    },
+    "appIdIos": {
+     "default": "ca-app-pub-3940256099942544~3347511713"
+    },
+    "bannerIdAndroid": {
+     "default": "ca-app-pub-3940256099942544/6300978111"
+    },
+    "bannerIdIos": {
+     "default": "ca-app-pub-3940256099942544/6300978111"
+    },
+    "gravityMode": {
+     "default": null
+    },
+    "interstitialIdAndroid": {
+     "default": "ca-app-pub-3940256099942544/1033173712"
+    },
+    "interstitialIdIos": {
+     "default": "ca-app-pub-3940256099942544/1033173712"
+    },
+    "rewardIdAndroid": {
+     "default": "ca-app-pub-3940256099942544/5224354917"
+    },
+    "rewardIdIos": {
+     "default": "ca-app-pub-3940256099942544/5224354917"
+    },
+    "testMode": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Accelerometer",
+   "type": "logic.triggers.Accelerometer",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Accelerometer",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "x",
+     "type": "num"
+    },
+    {
+     "name": "y",
+     "type": "num"
+    },
+    {
+     "name": "z",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Vibrate",
+   "type": "logic.components.Vibrate",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Vibrate",
+   "inputs": [
+    {
+     "name": "time",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "iOS GameCenter",
+   "type": "logic.components.GameCenter",
+   "trigger": false,
+   "version": null,
+   "defaultName": "iOS GameCenter",
+   "inputs": [
+    {
+     "name": "score",
+     "type": "num"
+    },
+    {
+     "name": "display",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    },
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "leaderboardID": {
+     "default": "default"
+    }
+   }
+  },
+  {
+   "label": "Device Check",
+   "type": "logic.logic.DeviceCheck",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Device Check",
+   "inputs": [
+    {
+     "name": "in",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "browser",
+     "type": "any"
+    },
+    {
+     "name": "mobile",
+     "type": "any"
+    },
+    {
+     "name": "desktop",
+     "type": "any"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Touch Check",
+   "type": "logic.logic.TouchCheck",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Touch Check",
+   "inputs": [
+    {
+     "name": "in",
+     "type": "any"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "touch",
+     "type": "any"
+    },
+    {
+     "name": "mouse",
+     "type": "any"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "Exit Game",
+   "type": "logic.components.ExitGame",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Exit",
+   "inputs": [
+    {
+     "name": "exit",
+     "type": "any"
+    }
+   ],
+   "outputs": [],
+   "settings": {}
+  },
+  {
+   "label": "Shared",
+   "type": "logic.multiplayer.SharedValue",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Shared",
+   "inputs": [
+    {
+     "name": "send",
+     "type": "num"
+    },
+    {
+     "name": "+",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "sync",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "startVal": {
+     "default": 0
+    },
+    "tag": {
+     "default": null
+    },
+    "uuid": {
+     "noDefaultListed": true
+    }
+   }
+  },
+  {
+   "label": "Player Count",
+   "type": "logic.multiplayer.PlayerCount",
+   "trigger": true,
+   "version": null,
+   "defaultName": "Player Count",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "count",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "levelOnly": {
+     "default": false
+    }
+   }
+  },
+  {
+   "label": "Player Check",
+   "type": "logic.multiplayer.PlayerCheck",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Player Check",
+   "inputs": [
+    {
+     "name": "in",
+     "type": "num"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "local",
+     "type": "num"
+    },
+    {
+     "name": "remote",
+     "type": "num"
+    }
+   ],
+   "settings": {}
+  },
+  {
+   "label": "New Bundle",
+   "type": "logic.NodeGroup",
+   "trigger": false,
+   "version": 2,
+   "defaultName": "New Bundle",
+   "inputs": [],
+   "outputs": [],
+   "settings": {
+    "isMenuItem": {
+     "default": false
+    },
+    "originBundleId": {
+     "default": null
+    },
+    "originPk": {
+     "default": null
+    },
+    "ownBundleId": {
+     "default": null
+    },
+    "v": {
+     "default": 1
+    },
+    "version": {
+     "default": 2
+    }
+   }
+  },
+  {
+   "label": "New Input",
+   "type": "logic.NodeGroupInput",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Bundle Input",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "settings": {
+    "dataType": {
+     "default": 2
+    },
+    "portId": {
+     "noDefaultListed": true
+    },
+    "tag": {
+     "default": "input"
+    }
+   }
+  },
+  {
+   "label": "New Output",
+   "type": "logic.NodeGroupOutput",
+   "trigger": false,
+   "version": null,
+   "defaultName": "Bundle Output",
+   "inputs": [
+    {
+     "name": "out",
+     "type": "num"
+    }
+   ],
+   "outputs": [],
+   "settings": {
+    "dataType": {
+     "default": 2
+    },
+    "portId": {
+     "noDefaultListed": true
+    },
+    "tag": {
+     "default": "output"
+    }
+   }
+  }
+ ]
+}

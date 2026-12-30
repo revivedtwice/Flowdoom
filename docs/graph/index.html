@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowdoom V1: the whole behavior graph</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d2939; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: grab; touch-action: none; }
+  canvas:active { cursor: grabbing; }
+  nav {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    max-width: calc(100vw - 48px);
+    padding: 4px 12px;
+    background: #131c2a;
+    color: #d5deea;
+    font: 14px/1.4 system-ui, sans-serif;
+    touch-action: none;
+  }
+  nav a, nav button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  nav :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  nav .touch { display: none; }
+  @media (max-width: 1100px) {
+    nav { flex-direction: column; align-items: flex-start; gap: 0; max-width: 120px; }
+  }
+  @media (pointer: coarse) {
+    nav .touch { display: inline; }
+    nav .mouse { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas></canvas>
+<nav>
+  <span class="mouse">Point at the wires and scroll to zoom, drag to move</span>
+  <span class="touch">Pinch to zoom, drag to move</span>
+  <button type="button">Show everything</button>
+  <a href="https://github.com/revivedtwice/Flowdoom">GitHub</a>
+</nav>
+<script src="tiles.js"></script>
+<script>
+  // full stitched graph dimensions and tile size in pixels
+  const WIDTH = 35500;
+  const HEIGHT = 515100;
+  const TILE = 1024;
+  const MAX_LEVEL = 9;
+
+  const canvas = document.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const exists = {};
+  for (const level in TILES) exists[level] = new Set(TILES[level].trim().split(/\s+/));
+
+  let zoom, x, y;
+  let view = 'top'; // 'top', 'all', or null once the user pans/zooms
+  let waiting = false;
+
+  function showTop() {
+    view = 'top';
+    zoom = innerWidth / WIDTH;
+    x = y = 0;
+    draw();
+  }
+
+  function showAll() {
+    view = 'all';
+    zoom = Math.min(innerWidth / WIDTH, innerHeight / HEIGHT) * 0.98;
+    draw();
+  }
+
+  // simple 400-tile LRU cache
+  const loaded = new Map();
+  function getTile(level, column, row) {
+    const name = `${level}/${column}_${row}`;
+    let img = loaded.get(name);
+    if (img) {
+      loaded.delete(name);
+      loaded.set(name, img);
+      return img.ready ? img : null;
+    }
+    if (!exists[level]?.has(`${column}_${row}`)) return null;
+    img = new Image();
+    img.onload = () => {
+      img.ready = true;
+      draw();
+    };
+    img.onerror = () => {
+      if (loaded.get(name) === img) loaded.delete(name);
+    };
+    img.src = `tiles/${name}.webp`;
+    loaded.set(name, img);
+    if (loaded.size > 400) loaded.delete(loaded.keys().next().value);
+    return null;
+  }
+
+  // center the graph if it fits, otherwise keep at least half the viewport on it
+  function limit(position, screen, size) {
+    if (view === 'all' || screen > size) return (size - screen) / 2;
+    return Math.max(-screen / 2, Math.min(size - screen / 2, position));
+  }
+
+  function draw() {
+    x = limit(x, innerWidth / zoom, WIDTH);
+    y = limit(y, innerHeight / zoom, HEIGHT);
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(paint);
+  }
+
+  function paint() {
+    waiting = false;
+    const ratio = devicePixelRatio || 1;
+    const w = Math.floor(innerWidth * ratio);
+    const h = Math.floor(innerHeight * ratio);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    ctx.fillStyle = '#1d2939';
+    ctx.fillRect(0, 0, w, h);
+    const scale = zoom * ratio;
+    const best = Math.max(0, Math.min(MAX_LEVEL, Math.ceil(MAX_LEVEL + Math.log2(scale) - 0.15)));
+    // draw a lower-res zoom level underneath first so panning doesn't flash empty background
+    for (const level of new Set([Math.max(0, best - 2), best])) {
+      const size = TILE * 2 ** (MAX_LEVEL - level);
+      const right = Math.min(WIDTH, x + innerWidth / zoom);
+      const bottom = Math.min(HEIGHT, y + innerHeight / zoom);
+      for (let row = Math.max(0, Math.floor(y / size)); row * size < bottom; row++) {
+        for (let column = Math.max(0, Math.floor(x / size)); column * size < right; column++) {
+          const img = getTile(level, column, row);
+          if (!img) continue;
+          const left = Math.round((column * size - x) * scale);
+          const top = Math.round((row * size - y) * scale);
+          const width = Math.round(((column + 1) * size - x) * scale) - left;
+          const height = Math.round(((row + 1) * size - y) * scale) - top;
+          ctx.drawImage(img, left, top, width, height);
+        }
+      }
+    }
+  }
+
+  function zoomAt(factor, px, py) {
+    view = null;
+    const smallest = Math.min(innerWidth / WIDTH, innerHeight / HEIGHT) * 0.8;
+    const next = Math.max(smallest, Math.min(3, zoom * factor));
+    x += px / zoom - px / next;
+    y += py / zoom - py / next;
+    zoom = next;
+    draw();
+  }
+
+  addEventListener(
+    'wheel',
+    e => {
+      e.preventDefault();
+      zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 20 : 1) * 0.0016), e.clientX, e.clientY);
+    },
+    { passive: false }
+  );
+
+  const pointers = new Map();
+  canvas.onpointerdown = e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  };
+  canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = e => pointers.delete(e.pointerId);
+  canvas.onpointermove = e => {
+    const last = pointers.get(e.pointerId);
+    if (!last) return;
+    const now = [e.clientX, e.clientY];
+    if (pointers.size === 1) {
+      view = null;
+      x -= (now[0] - last[0]) / zoom;
+      y -= (now[1] - last[1]) / zoom;
+      draw();
+    } else {
+      const other = [...pointers].find(([id]) => id !== e.pointerId)[1];
+      const distance = p => Math.hypot(p[0] - other[0], p[1] - other[1]);
+      const prev = distance(last);
+      const curr = distance(now);
+      if (prev > 0 && curr > 0) zoomAt(curr / prev, (now[0] + other[0]) / 2, (now[1] + other[1]) / 2);
+    }
+    pointers.set(e.pointerId, now);
+  };
+
+  canvas.ondblclick = e => zoomAt(2.5, e.clientX, e.clientY);
+  document.querySelector('nav button').onclick = showAll;
+  addEventListener('keydown', e => {
+    if (e.key === '0') showAll();
+  });
+  addEventListener('resize', () => {
+    if (view === 'top') showTop();
+    else if (view === 'all') showAll();
+    else draw();
+  });
+  showTop();
+</script>
+</body>
+</html>
